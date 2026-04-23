@@ -1,0 +1,24 @@
+<h2>Premium Plan</h2>
+
+<button onclick="pay()">Subscribe ₹99</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+async function pay(){
+let res=await fetch('/create_sub');
+let data=await res.json();
+
+var options={
+"key":"YOUR_KEY",
+"subscription_id":data.id,
+"name":"SachinAnime",
+"handler":function(){
+fetch('/sub_success',{method:"POST"})
+.then(()=>alert("Premium Activated"));
+}
+};
+
+new Razorpay(options).open();
+}
+</script>

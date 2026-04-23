@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">SachinAnime</div>
+</header>
+
+<video id="video" controls autoplay>
+<source src="{{link}}">
+</video>
+
+<!-- AI VOICE (ULTRA ONLY) -->
+{% if level == "ultra" %}
+<button onclick="speak()">🎙 AI Voice</button>
+{% endif %}
+
+<script>
+function speak(){
+let text="Playing anime episode";
+let speech=new SpeechSynthesisUtterance(text);
+speech.lang="en-US";
+speech.pitch=1;
+speech.rate=1;
+speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+<h2>Episodes</h2>
+
+{% for e in eps %}
+<div>
+<a href="/watch/{{e.id}}">
+{{e.title}}
+{% if e.level=="premium" %} 💎 {% endif %}
+{% if e.level=="ultra" %} 👑 {% endif %}
+</a>
+</div>
+{% endfor %}

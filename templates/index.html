@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">SachinAnime</div>
+<input id="search" placeholder="Search..." onkeyup="search()">
+</header>
+
+<div class="hero">
+<img id="hero" src="https://i.imgur.com/1.jpg">
+<div class="hero-text">
+<h2>Trending Anime 🔥</h2>
+</div>
+</div>
+
+<div class="row">
+<h3>Popular</h3>
+<div class="scroll">
+
+{% for a in data %}
+<div class="card">
+<a href="/series/{{a.id}}">
+<img src="{{a.img}}">
+</a>
+</div>
+{% endfor %}
+
+</div>
+</div>
+
+<script>
+let imgs=["https://i.imgur.com/1.jpg","https://i.imgur.com/2.jpg"];
+let i=0;
+setInterval(()=>{
+document.getElementById("hero").src=imgs[i];
+i=(i+1)%imgs.length;
+},3000);
+
+function search(){
+let val=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";
+});
+}
+</script>
+
+</body>
+</html>

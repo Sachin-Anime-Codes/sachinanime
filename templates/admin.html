@@ -1,0 +1,23 @@
+<h2>Admin Panel</h2>
+
+<h3>Add Series</h3>
+<form method="post">
+<input name="title">
+<input name="img">
+<input type="hidden" name="type" value="series">
+<button>Add</button>
+</form>
+
+<h3>Add Episode</h3>
+<form method="post">
+<input name="title">
+<input name="link">
+<input name="series">
+<select name="level">
+<option value="free">Free</option>
+<option value="premium">Premium</option>
+<option value="ultra">Ultra</option>
+</select>
+<input type="hidden" name="type" value="episode">
+<button>Add</button>
+</form>
